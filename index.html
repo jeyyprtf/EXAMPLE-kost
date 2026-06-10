@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KostKu Malang - Kost Premium Vibes Apartemen di Pusat Kota</title>
+  <meta name="description" content="Kost premium nyaman di Malang dekat UB dan UM. Fasilitas lengkap WiFi kencang, AC, kamar mandi dalam, & interior aesthetic. Yuk, cek ketersediaan kamar!">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Configuration for Custom Theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#FAF8F5',
+              sage: '#6E8E75',
+              'sage-dark': '#4F6655',
+              'sage-light': '#E8EFEA',
+              terracotta: '#D47A55',
+              'terracotta-dark': '#B35F3C',
+              'terracotta-light': '#F6EAE4',
+              dark: '#1F2E24',
+              slate: '#334155',
+            }
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          borderRadius: {
+            '2xl': '16px',
+            '3xl': '24px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- AOS (Animate on Scroll) CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* Smooth transition for active nav indicator */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #6E8E75;
+      transition: width 0.3s ease;
+    }
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #6E8E75;
+      font-weight: 600;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6E8E75;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4F6655;
+    }
+
+    /* Floating WA Pulse animation */
+    @keyframes custom-pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+      }
+    }
+    .animate-wa-pulse {
+      animation: custom-pulse 2s infinite ease-in-out;
+    }
+
+    /* Accordion height transition */
+    .accordion-content {
+      height: 0;
+      overflow: hidden;
+      transition: height 0.3s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-brand-cream text-brand-slate font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== [1] NAVBAR ==================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="bg-white/70 backdrop-blur-xl border border-white/40 rounded-full py-3 px-6 lg:px-8 flex items-center justify-between shadow-sm">
+        
+        <!-- Logo -->
+        <a href="#hero" class="flex flex-col">
+          <span class="font-display font-bold text-2xl tracking-tight text-brand-dark flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-brand-terracotta"></span>
+            KostKu <span class="text-brand-sage text-sm font-semibold mt-1">Malang</span>
+          </span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-slate/80">
+          <a href="#hero" class="nav-link transition-colors duration-300 hover:text-brand-sage">Beranda</a>
+          <a href="#tentang" class="nav-link transition-colors duration-300 hover:text-brand-sage">Tentang Kami</a>
+          <a href="#fasilitas" class="nav-link transition-colors duration-300 hover:text-brand-sage">Fasilitas</a>
+          <a href="#kamar" class="nav-link transition-colors duration-300 hover:text-brand-sage">Kamar</a>
+          <a href="#testimoni" class="nav-link transition-colors duration-300 hover:text-brand-sage">Testimoni</a>
+          <a href="#faq" class="nav-link transition-colors duration-300 hover:text-brand-sage">FAQ</a>
+        </div>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:block">
+          <a href="#kontak" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-brand-sage hover:bg-brand-sage-dark text-white font-medium text-sm transition-all duration-300 transform hover:scale-105 shadow-sm shadow-brand-sage/10">
+            Cek Ketersediaan
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-1.5 rounded-full text-brand-dark hover:bg-black/5 transition-colors focus:outline-none" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-24 left-6 right-6 z-50 bg-white/95 backdrop-blur-xl border border-white/60 rounded-3xl p-6 shadow-xl flex flex-col gap-4 transform scale-95 opacity-0 transition-all duration-300">
+      <a href="#hero" class="mobile-nav-link text-lg font-medium py-2 px-4 rounded-xl hover:bg-brand-sage-light hover:text-brand-sage transition-all">Beranda</a>
+      <a href="#tentang" class="mobile-nav-link text-lg font-medium py-2 px-4 rounded-xl hover:bg-brand-sage-light hover:text-brand-sage transition-all">Tentang Kami</a>
+      <a href="#fasilitas" class="mobile-nav-link text-lg font-medium py-2 px-4 rounded-xl hover:bg-brand-sage-light hover:text-brand-sage transition-all">Fasilitas</a>
+      <a href="#kamar" class="mobile-nav-link text-lg font-medium py-2 px-4 rounded-xl hover:bg-brand-sage-light hover:text-brand-sage transition-all">Kamar</a>
+      <a href="#testimoni" class="mobile-nav-link text-lg font-medium py-2 px-4 rounded-xl hover:bg-brand-sage-light hover:text-brand-sage transition-all">Testimoni</a>
+      <a href="#faq" class="mobile-nav-link text-lg font-medium py-2 px-4 rounded-xl hover:bg-brand-sage-light hover:text-brand-sage transition-all">FAQ</a>
+      <hr class="border-black/5 my-1">
+      <a href="#kontak" class="mobile-nav-link flex items-center justify-center py-3.5 rounded-2xl bg-brand-sage text-white font-semibold text-center transition-all hover:bg-brand-sage-dark shadow-md shadow-brand-sage/15">
+        Cek Ketersediaan
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ==================== [2] HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center pt-32 pb-20 overflow-hidden">
+    <!-- Hero Background Image with Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img src="Pasted%20image.webp" alt="Kostku Malang Premium Vibe" class="w-full h-full object-cover filter brightness-[0.4] saturate-[0.8]" />
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-cream via-transparent to-black/40"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full text-center flex flex-col items-center">
+      
+      <!-- Floating Badges Container -->
+      <div class="flex flex-wrap justify-center gap-3 mb-6" data-aos="fade-down" data-aos-duration="1000">
+        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold tracking-wide shadow-sm">
+          <i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i> Rating 4.9/5 Google Maps
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold tracking-wide shadow-sm">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-terracotta"></i> Pusat Kota Malang
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold tracking-wide shadow-sm">
+          <i data-lucide="users" class="w-3.5 h-3.5 text-green-400"></i> 50+ Penghuni Happy
+        </span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-7xl text-white tracking-tight leading-[1.1] max-w-4xl mb-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        Kost yang Bikin <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-terracotta to-orange-300">Betah Pulang</span>, Bukan Sekadar Tempat Rebah
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-lg sm:text-xl text-white/90 font-normal max-w-2xl mb-10 leading-relaxed" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+        Nikmati vibes apartemen estetik dengan budget bersahabat di jantung Kota Malang. Didesain khusus buat mahasiswa dan profesional muda kreatif.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center w-full sm:w-auto" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+        <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-brand-terracotta hover:bg-brand-terracotta-dark text-white font-bold text-base transition-all duration-300 transform hover:scale-105 shadow-lg shadow-brand-terracotta/25">
+          Yuk Survei Sekarang!
+          <i data-lucide="calendar" class="w-4 h-4 ml-2"></i>
+        </a>
+        <a href="#kamar" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 backdrop-blur-sm text-white font-bold text-base transition-all duration-300 transform hover:scale-105">
+          Cek Pilihan Kamar
+          <i data-lucide="arrow-down" class="w-4 h-4 ml-2"></i>
+        </a>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 text-white/60 animate-bounce">
+        <span class="text-xs uppercase tracking-widest font-semibold">Scroll</span>
+        <i data-lucide="chevron-down" class="w-5 h-5"></i>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [3] SOCIAL PROOF SECTION ==================== -->
+  <section id="stats" class="relative py-16 bg-white border-y border-brand-sage-light">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+        
+        <!-- Stat Card 1 -->
+        <div class="flex flex-col items-center text-center p-4" data-aos="fade-up" data-aos-duration="800">
+          <div class="text-4xl sm:text-5xl font-display font-extrabold text-brand-sage mb-2 flex items-baseline justify-center">
+            <span class="counter" data-target="150">0</span><span>+</span>
+          </div>
+          <span class="text-sm font-semibold text-brand-dark mb-1">Penghuni Bahagia</span>
+          <p class="text-xs text-brand-slate/60">Anak kost yang udah ngerasain enaknya tinggal di sini</p>
+        </div>
+
+        <!-- Stat Card 2 -->
+        <div class="flex flex-col items-center text-center p-4" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+          <div class="text-4xl sm:text-5xl font-display font-extrabold text-brand-terracotta mb-2 flex items-baseline justify-center">
+            <span class="counter" data-target="4.9" data-decimals="1">0.0</span><span>/5</span>
+          </div>
+          <span class="text-sm font-semibold text-brand-dark mb-1">Rating Google Maps</span>
+          <p class="text-xs text-brand-slate/60">Bukti kebersihan & keramahan owner kami</p>
+        </div>
+
+        <!-- Stat Card 3 -->
+        <div class="flex flex-col items-center text-center p-4" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+          <div class="text-4xl sm:text-5xl font-display font-extrabold text-brand-sage mb-2 flex items-baseline justify-center">
+            <span class="counter" data-target="3">0</span><span> Menit</span>
+          </div>
+          <span class="text-sm font-semibold text-brand-dark mb-1">Ke Universitas Brawijaya</span>
+          <p class="text-xs text-brand-slate/60">Jalan kaki santai tanpa takut telat kelas pagi</p>
+        </div>
+
+        <!-- Stat Card 4 -->
+        <div class="flex flex-col items-center text-center p-4" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+          <div class="text-4xl sm:text-5xl font-display font-extrabold text-brand-terracotta mb-2 flex items-baseline justify-center">
+            <span class="counter" data-target="98">0</span><span>%</span>
+          </div>
+          <span class="text-sm font-semibold text-brand-dark mb-1">Perpanjang Kontrak</span>
+          <p class="text-xs text-brand-slate/60">Betah banget, malas nyari pindahan kost lain</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [4] TENTANG KAMI ==================== -->
+  <section id="tentang" class="py-24 bg-brand-cream">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        
+        <!-- Images Grid Group -->
+        <div class="grid grid-cols-12 gap-4" data-aos="fade-right" data-aos-duration="1000">
+          <div class="col-span-8">
+            <img src="Pasted%20image%20(2).webp" alt="Living space" class="w-full h-80 object-cover rounded-3xl shadow-md transform hover:scale-102 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="col-span-4 self-end">
+            <img src="Pasted%20image%20(3).webp" alt="Vibe corner" class="w-full h-48 object-cover rounded-2xl shadow-md transform hover:-translate-y-2 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="col-span-4">
+            <img src="Pasted%20image%20(4).webp" alt="Workspace" class="w-full h-44 object-cover rounded-2xl shadow-md transform hover:-translate-y-2 transition-transform duration-500" loading="lazy" />
+          </div>
+          <div class="col-span-8">
+            <img src="Pasted%20image%20(5).webp" alt="Lobby" class="w-full h-44 object-cover rounded-3xl shadow-md transform hover:scale-102 transition-transform duration-500" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Description & Cards -->
+        <div class="flex flex-col justify-center" data-aos="fade-left" data-aos-duration="1000">
+          
+          <!-- Hook Text -->
+          <span class="text-sm font-bold tracking-widest text-brand-terracotta uppercase mb-2">Yuk kenalan dulu</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight leading-tight mb-6">
+            Eh, Kenapa Harus KostKu?
+          </h2>
+          
+          <div class="space-y-4 text-brand-slate/85 mb-8">
+            <p class="leading-relaxed">
+              Mulai bosan sama vibes kost biasa yang kamarnya kusam dan gelap? KostKu hadir di Malang untuk ngasih kamu kenyamanan maksimal dengan harga yang masuk akal banget.
+            </p>
+            <p class="leading-relaxed">
+              Di sini, kami nggak cuma nyediain kamar tidur. Kami ciptain lingkungan hunian premium bernuansa apartemen modern, di mana kamu bisa belajar, kerja remote, dan berjejaring dengan anak-anak muda kreatif lainnya dalam suasana super nyaman.
+            </p>
+          </div>
+
+          <!-- Highlight Highlights -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            
+            <!-- Item 1 -->
+            <div class="p-4 rounded-2xl bg-white border border-brand-sage-light hover:border-brand-sage/40 transition-colors duration-300 flex items-start gap-3">
+              <div class="p-2.5 rounded-xl bg-brand-sage-light text-brand-sage">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-brand-dark text-sm">Super Strategis</h3>
+                <p class="text-xs text-brand-slate/60 mt-0.5">Dekat UB, UM, kafe hits, & mini market.</p>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="p-4 rounded-2xl bg-white border border-brand-sage-light hover:border-brand-sage/40 transition-colors duration-300 flex items-start gap-3">
+              <div class="p-2.5 rounded-xl bg-brand-terracotta-light text-brand-terracotta">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-brand-dark text-sm">Keamanan 24/7</h3>
+                <p class="text-xs text-brand-slate/60 mt-0.5">CCTV online & akses kartu pengaman digital.</p>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="p-4 rounded-2xl bg-white border border-brand-sage-light hover:border-brand-sage/40 transition-colors duration-300 flex items-start gap-3">
+              <div class="p-2.5 rounded-xl bg-brand-sage-light text-brand-sage">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-brand-dark text-sm">Fasilitas All-In</h3>
+                <p class="text-xs text-brand-slate/60 mt-0.5">Kamar mandi dalam, AC, & WiFi kencang.</p>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="p-4 rounded-2xl bg-white border border-brand-sage-light hover:border-brand-sage/40 transition-colors duration-300 flex items-start gap-3">
+              <div class="p-2.5 rounded-xl bg-brand-terracotta-light text-brand-terracotta">
+                <i data-lucide="smile" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-brand-dark text-sm">Komunitas Positif</h3>
+                <p class="text-xs text-brand-slate/60 mt-0.5">Vibes supportive sesama mahasiswa & pekerja.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [5] FASILITAS UNGGULAN ==================== -->
+  <section id="fasilitas" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+        <span class="text-sm font-bold tracking-widest text-brand-sage uppercase mb-2 block">Lebih dari Sekadar Rebah</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight mb-4">
+          Fasilitas Komplit Buat Dukung Ambisimu
+        </h2>
+        <p class="text-base text-brand-slate/70">
+          Nggak ada kata ribet. Semua detail kebutuhan harianmu sudah kami siapkan dengan standar premium.
+        </p>
+      </div>
+
+      <!-- Grid of Facilities -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+        
+        <!-- F1 -->
+        <div class="group p-6 rounded-3xl bg-brand-cream border border-brand-sage-light hover:border-brand-sage hover:bg-white hover:shadow-xl hover:shadow-brand-sage/5 transition-all duration-300" data-aos="fade-up" data-aos-duration="600">
+          <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="wifi" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-lg mb-1">WiFi Kencang</h3>
+          <p class="text-sm text-brand-slate/60">Streaming & deadline tugas kuliah? Gas aja tanpa lag.</p>
+        </div>
+
+        <!-- F2 -->
+        <div class="group p-6 rounded-3xl bg-brand-cream border border-brand-sage-light hover:border-brand-sage hover:bg-white hover:shadow-xl hover:shadow-brand-sage/5 transition-all duration-300" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+          <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="snowflake" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-lg mb-1">AC Split Premium</h3>
+          <p class="text-sm text-brand-slate/60">Malang kadang gerah? Kamarmu bakal tetap sedingin kulkas.</p>
+        </div>
+
+        <!-- F3 -->
+        <div class="group p-6 rounded-3xl bg-brand-cream border border-brand-sage-light hover:border-brand-sage hover:bg-white hover:shadow-xl hover:shadow-brand-sage/5 transition-all duration-300" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+          <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="bath" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-lg mb-1">Kamar Mandi Dalam</h3>
+          <p class="text-sm text-brand-slate/60">Bebas ngantre pagi hari. Lengkap toilet duduk & shower.</p>
+        </div>
+
+        <!-- F4 -->
+        <div class="group p-6 rounded-3xl bg-brand-cream border border-brand-sage-light hover:border-brand-sage hover:bg-white hover:shadow-xl hover:shadow-brand-sage/5 transition-all duration-300" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+          <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="chef-hat" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-lg mb-1">Dapur Bersama</h3>
+          <p class="text-sm text-brand-slate/60">Bikin indomie, kopi, atau masak hemat. Peralatan ready.</p>
+        </div>
+
+        <!-- F5 -->
+        <div class="group p-6 rounded-3xl bg-brand-cream border border-brand-sage-light hover:border-brand-sage hover:bg-white hover:shadow-xl hover:shadow-brand-sage/5 transition-all duration-300" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+          <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="parking-square" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-lg mb-1">Parkir Luas & Aman</h3>
+          <p class="text-sm text-brand-slate/60">Area parkir motor & mobil memadai, nggak saling sikut.</p>
+        </div>
+
+        <!-- F6 -->
+        <div class="group p-6 rounded-3xl bg-brand-cream border border-brand-sage-light hover:border-brand-sage hover:bg-white hover:shadow-xl hover:shadow-brand-sage/5 transition-all duration-300" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+          <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="video" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-lg mb-1">CCTV 24 Jam</h3>
+          <p class="text-sm text-brand-slate/60">Kamu bisa tidur dengan nyenyak & tenang, beneran aman.</p>
+        </div>
+
+        <!-- F7 -->
+        <div class="group p-6 rounded-3xl bg-brand-cream border border-brand-sage-light hover:border-brand-sage hover:bg-white hover:shadow-xl hover:shadow-brand-sage/5 transition-all duration-300" data-aos="fade-up" data-aos-duration="600" data-aos-delay="600">
+          <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="shirt" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-lg mb-1">Laundry On-site</h3>
+          <p class="text-sm text-brand-slate/60">Jasa cuci setrika praktis. Pakaian wangi tanpa repot.</p>
+        </div>
+
+        <!-- F8 -->
+        <div class="group p-6 rounded-3xl bg-brand-cream border border-brand-sage-light hover:border-brand-sage hover:bg-white hover:shadow-xl hover:shadow-brand-sage/5 transition-all duration-300" data-aos="fade-up" data-aos-duration="600" data-aos-delay="700">
+          <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <i data-lucide="coffee" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-brand-dark text-lg mb-1">Ruang Santai / Co-working</h3>
+          <p class="text-sm text-brand-slate/60">Tempat ngobrol, diskusi kelompok, atau cari udara segar.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [6] KAMAR & HARGA ==================== -->
+  <section id="kamar" class="py-24 bg-brand-cream">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+        <span class="text-sm font-bold tracking-widest text-brand-terracotta uppercase mb-2 block">Pilih Kamarmu</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight mb-4">
+          Tipe Kamar yang Paling Cocok Buatmu
+        </h2>
+        <p class="text-base text-brand-slate/70">
+          Tersedia 3 opsi kelas kamar yang fleksibel sesuai dengan lifestyle & kebutuhan budget harianmu.
+        </p>
+      </div>
+
+      <!-- Pricing Cards Grid -->
+      <div class="grid md:grid-cols-3 gap-8 items-stretch">
+        
+        <!-- Card 1: Standar -->
+        <div class="bg-white rounded-3xl border border-brand-sage-light shadow-sm flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 transition-all duration-300" data-aos="fade-up" data-aos-duration="800">
+          <div>
+            <div class="relative h-56 w-full bg-slate-100">
+              <img src="kamar%20standar.webp" alt="Kamar Standar Kostku Malang" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-4 left-4 inline-flex items-center px-3 py-1 rounded-full bg-brand-sage-light text-brand-sage text-xs font-bold shadow-sm">
+                Paling Hemat
+              </span>
+            </div>
+            
+            <div class="p-8">
+              <h3 class="font-display font-bold text-2xl text-brand-dark mb-1">Kamar Standar</h3>
+              <p class="text-xs text-brand-slate/60 mb-5 flex items-center gap-1"><i data-lucide="maximize" class="w-3.5 h-3.5"></i> Ukuran Kamar: 3x3 meter</p>
+              
+              <div class="flex items-baseline text-brand-dark mb-6">
+                <span class="text-xl font-semibold">Rp</span>
+                <span class="text-3xl font-extrabold tracking-tight">700.000</span>
+                <span class="text-sm text-brand-slate/60 ml-1">/bulan</span>
+              </div>
+              
+              <ul class="space-y-3.5 text-sm text-brand-slate/80 border-t border-brand-cream pt-6">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> Kasur Single Springbed
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> Lemari Pakaian Minimalis
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> Kipas Angin Dinding
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> Meja & Kursi Belajar
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> Kamar Mandi Luar (Bersih)
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="p-8 pt-0 mt-6">
+            <a href="#kontak" onclick="setKamarDropdown('Standar')" class="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-2xl bg-brand-sage-light hover:bg-brand-sage/20 text-brand-sage font-bold text-sm transition-colors duration-300">
+              Booking Kamar Ini
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: Premium (Terpopuler - visually standout) -->
+        <div class="bg-white rounded-3xl border-2 border-brand-terracotta shadow-xl shadow-brand-terracotta/5 flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 transition-all duration-300 relative z-10" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+          <div>
+            <div class="relative h-56 w-full bg-slate-100">
+              <img src="kamar%20premium.webp" alt="Kamar Premium Kostku Malang" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-4 left-4 inline-flex items-center px-3 py-1 rounded-full bg-brand-terracotta text-white text-xs font-bold shadow-md">
+                ⭐ Terpopuler
+              </span>
+              <span class="absolute top-4 right-4 inline-flex items-center px-2.5 py-0.5 rounded bg-red-100 border border-red-200 text-red-700 text-[10px] font-extrabold animate-pulse shadow-sm">
+                Sisa 2 Kamar!
+              </span>
+            </div>
+            
+            <div class="p-8">
+              <h3 class="font-display font-bold text-2xl text-brand-dark mb-1">Kamar Premium</h3>
+              <p class="text-xs text-brand-slate/60 mb-5 flex items-center gap-1"><i data-lucide="maximize" class="w-3.5 h-3.5"></i> Ukuran Kamar: 4x4 meter</p>
+              
+              <div class="flex items-baseline text-brand-dark mb-6">
+                <span class="text-xl font-semibold">Rp</span>
+                <span class="text-4xl font-extrabold tracking-tight text-brand-terracotta">1.200.000</span>
+                <span class="text-sm text-brand-slate/60 ml-1">/bulan</span>
+              </div>
+              
+              <ul class="space-y-3.5 text-sm text-brand-slate/80 border-t border-brand-cream pt-6">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-terracotta"></i> Kasur Queen Size
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-terracotta"></i> AC Split Hemat Listrik
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-terracotta"></i> Kamar Mandi Dalam (Shower)
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-terracotta"></i> Meja Kerja & Kursi Ergonomis
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-terracotta"></i> Lemari 2 Pintu + Cermin Full Body
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="p-8 pt-0 mt-6">
+            <a href="#kontak" onclick="setKamarDropdown('Premium')" class="w-full inline-flex items-center justify-center py-4 px-6 rounded-2xl bg-brand-terracotta hover:bg-brand-terracotta-dark text-white font-bold text-sm shadow-md shadow-brand-terracotta/20 transition-colors duration-300">
+              Booking Kamar Ini
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 3: Suite -->
+        <div class="bg-white rounded-3xl border border-brand-sage-light shadow-sm flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 transition-all duration-300" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+          <div>
+            <div class="relative h-56 w-full bg-slate-100">
+              <img src="kamar%20suite.webp" alt="Kamar Suite Kostku Malang" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-4 left-4 inline-flex items-center px-3 py-1 rounded-full bg-brand-dark text-white text-xs font-bold shadow-sm">
+                Premium Experience
+              </span>
+            </div>
+            
+            <div class="p-8">
+              <h3 class="font-display font-bold text-2xl text-brand-dark mb-1">Kamar Suite</h3>
+              <p class="text-xs text-brand-slate/60 mb-5 flex items-center gap-1"><i data-lucide="maximize" class="w-3.5 h-3.5"></i> Ukuran Kamar: 5x5 meter</p>
+              
+              <div class="flex items-baseline text-brand-dark mb-6">
+                <span class="text-xl font-semibold">Rp</span>
+                <span class="text-3xl font-extrabold tracking-tight">2.000.000</span>
+                <span class="text-sm text-brand-slate/60 ml-1">/bulan</span>
+              </div>
+              
+              <ul class="space-y-3.5 text-sm text-brand-slate/80 border-t border-brand-cream pt-6">
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> Kasur King Size Premium
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> AC Inverter Super Dingin
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> Kamar Mandi Dalam + Water Heater
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> Balkon Pribadi (City View)
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-brand-sage"></i> Mini Fridge & Smart TV
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="p-8 pt-0 mt-6">
+            <a href="#kontak" onclick="setKamarDropdown('Suite')" class="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-2xl bg-brand-sage-light hover:bg-brand-sage/20 text-brand-sage font-bold text-sm transition-colors duration-300">
+              Booking Kamar Ini
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [7] KENAPA PILIH KAMI? ==================== -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-12 items-center">
+        
+        <!-- Sidebar Headline Info -->
+        <div class="lg:col-span-1" data-aos="fade-right" data-aos-duration="1000">
+          <span class="text-sm font-bold tracking-widest text-brand-sage uppercase mb-2 block">Cuma di KostKu</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight leading-tight mb-6">
+            Beda Sama Kostan Sebelah
+          </h2>
+          <p class="text-base text-brand-slate/75 mb-6">
+            Kami paham banget problem receh anak kost yang suka bikin bete. Di sini, hal-hal menyebalkan itu gak bakal kamu temuin.
+          </p>
+          <a href="#faq" class="inline-flex items-center gap-1.5 font-bold text-brand-sage hover:text-brand-sage-dark group transition-colors">
+            Ada pertanyaan lagi? Cek FAQ <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+
+        <!-- 2x2 Grid Columns -->
+        <div class="lg:col-span-2 grid sm:grid-cols-2 gap-8" data-aos="fade-left" data-aos-duration="1000">
+          
+          <!-- Card 1 -->
+          <div class="p-8 rounded-3xl bg-brand-cream border border-brand-sage-light">
+            <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-6">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-brand-dark text-lg mb-2">Listrik & Air include</h3>
+            <p class="text-sm text-brand-slate/65 leading-relaxed">
+              Nggak usah takut token habis tengah malam atau ditagih iuran air terpisah di akhir bulan. Semua bayar satu pintu di awal, beres!
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-8 rounded-3xl bg-brand-cream border border-brand-sage-light">
+            <div class="w-12 h-12 rounded-2xl bg-brand-terracotta-light text-brand-terracotta flex items-center justify-center mb-6">
+              <i data-lucide="message-square" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-brand-dark text-lg mb-2">Owner Fast-Response</h3>
+            <p class="text-sm text-brand-slate/65 leading-relaxed">
+              Ada AC bocor atau lampu mati? Chat admin atau owner, fast response bahkan jam 10 malam pun dilayani dengan ramah. Bukan bot otomatis kaku.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-8 rounded-3xl bg-brand-cream border border-brand-sage-light">
+            <div class="w-12 h-12 rounded-2xl bg-brand-terracotta-light text-brand-terracotta flex items-center justify-center mb-6">
+              <i data-lucide="paint-bucket" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-brand-dark text-lg mb-2">Boleh Dekorasi Sesukamu</h3>
+            <p class="text-sm text-brand-slate/65 leading-relaxed">
+              Ini kamar kamu. Mau dipasang poster, ditambah rak estetik, atau dihias lampu warm light? Boleh banget! Bikin serasa di apartemen sendiri.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="p-8 rounded-3xl bg-brand-cream border border-brand-sage-light">
+            <div class="w-12 h-12 rounded-2xl bg-brand-sage-light text-brand-sage flex items-center justify-center mb-6">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-bold text-brand-dark text-lg mb-2">Vibes Komunitas Asik</h3>
+            <p class="text-sm text-brand-slate/65 leading-relaxed">
+              Tetangga sekitarmu adalah mahasiswa dan pekerja produktif yang supel. Sering ada agenda kumpul barbecue mini di rooftop bulanan!
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [8] TESTIMONI / REVIEW ==================== -->
+  <section id="testimoni" class="py-24 bg-brand-cream overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+        <span class="text-sm font-bold tracking-widest text-brand-terracotta uppercase mb-2 block">Apa Kata Mereka?</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight mb-4">
+          Rating Jujur dari Anak-Anak KostKu
+        </h2>
+        <p class="text-base text-brand-slate/70">
+          Udah banyak yang mager pindah semenjak menetap di KostKu. Berikut review murni tanpa rekayasa.
+        </p>
+      </div>
+
+      <!-- Testimonials Container: Mobile Horizontal Scroll, Desktop Grid -->
+      <div class="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto pb-8 md:pb-0 scroll-smooth snap-x snap-mandatory scrollbar-none" data-aos="fade-up" data-aos-duration="1000">
+        
+        <!-- Testi 1 -->
+        <div class="bg-white p-8 rounded-3xl border border-brand-sage-light shadow-sm flex flex-col justify-between min-w-[280px] sm:min-w-[340px] md:min-w-0 snap-align-center">
+          <div>
+            <div class="flex items-center gap-1.5 mb-5 text-yellow-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-brand-slate/80 italic leading-relaxed mb-6">
+              "Udah 2 tahun di sini, literally nggak kepikiran pindah. Ownernya baik banget kalau di-WA langsung gercep balas. WiFi-nya kenceng, cocok banget buat nugas & streaming drama."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 border-t border-brand-cream pt-5">
+            <img src="https://picsum.photos/id/64/100/100" alt="Alifia" class="w-11 h-11 rounded-full object-cover" loading="lazy" />
+            <div>
+              <h4 class="font-bold text-brand-dark text-sm leading-tight">Alifia Safitri</h4>
+              <span class="text-xs text-brand-slate/60">Mahasiswa Universitas Brawijaya</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testi 2 -->
+        <div class="bg-white p-8 rounded-3xl border border-brand-sage-light shadow-sm flex flex-col justify-between min-w-[280px] sm:min-w-[340px] md:min-w-0 snap-align-center">
+          <div>
+            <div class="flex items-center gap-1.5 mb-5 text-yellow-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-brand-slate/80 italic leading-relaxed mb-6">
+              "Kost tersolid yang pernah gue tempatin. Nggak rewel soal dekorasi kamar, listrik air all-in bebas pusing tagihan kejutan. Parkirannya luas, dapet space mobil."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 border-t border-brand-cream pt-5">
+            <img src="https://picsum.photos/id/91/100/100" alt="Rendy" class="w-11 h-11 rounded-full object-cover" loading="lazy" />
+            <div>
+              <h4 class="font-bold text-brand-dark text-sm leading-tight">Rendy Pramudya</h4>
+              <span class="text-xs text-brand-slate/60">Fresh Graduate / UI UX Designer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testi 3 -->
+        <div class="bg-white p-8 rounded-3xl border border-brand-sage-light shadow-sm flex flex-col justify-between min-w-[280px] sm:min-w-[340px] md:min-w-0 snap-align-center">
+          <div>
+            <div class="flex items-center gap-1.5 mb-5 text-yellow-400">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-brand-slate/80 italic leading-relaxed mb-6">
+              "Kamar mandinya bersih banget pas awal masuk, AC-nya super dingin, dan kasurnya empuk beneran kelas hotel bintang 3. Nggak rugi bayar sewa bulanan di sini."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 border-t border-brand-cream pt-5">
+            <img src="https://picsum.photos/id/338/100/100" alt="Jessica" class="w-11 h-11 rounded-full object-cover" loading="lazy" />
+            <div>
+              <h4 class="font-bold text-brand-dark text-sm leading-tight">Jessica Monica</h4>
+              <span class="text-xs text-brand-slate/60">Karyawan Swasta BUMN</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mobile Drag Indicator -->
+      <div class="flex md:hidden items-center justify-center gap-2 mt-4 text-brand-slate/40">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span class="text-xs font-semibold uppercase tracking-wider">Geser untuk review lain</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [9] LOKASI & LINGKUNGAN ==================== -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+        <span class="text-sm font-bold tracking-widest text-brand-sage uppercase mb-2 block">Akses Lokasi</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight mb-4">
+          Strategis Banget, Literally di Tengah Kota
+        </h2>
+        <p class="text-base text-brand-slate/70">
+          Dekat dengan berbagai kampus utama, hangout spots hits, supermarket, dan akses transportasi umum mudah.
+        </p>
+      </div>
+
+      <!-- Content Split Grid -->
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Map Card (Left) -->
+        <div class="lg:col-span-7 bg-brand-cream rounded-3xl overflow-hidden shadow-sm min-h-[350px] relative border border-brand-sage-light" data-aos="fade-right" data-aos-duration="1000">
+          <!-- Embed Google Maps iframe pointing to Malang Center -->
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.427848600109!2d112.61338697500735!3d-7.954683592069818!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e78827928b786d3%3A0x2840b3c65e89d1b!2sUniversitas%20Brawijaya!5e0!3m2!1sid!2sid!4v1717900000000!5m2!1sid!2sid" 
+            class="w-full h-full border-0 absolute inset-0"
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <!-- Details List (Right) -->
+        <div class="lg:col-span-5 flex flex-col justify-between" data-aos="fade-left" data-aos-duration="1000">
+          
+          <div class="bg-brand-cream p-8 rounded-3xl border border-brand-sage-light h-full flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-brand-dark mb-6 flex items-center gap-2">
+                <i data-lucide="map" class="w-5 h-5 text-brand-terracotta"></i> Jarak Tempuh dari KostKu:
+              </h3>
+              
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3.5">
+                  <span class="text-xl mt-0.5">🎓</span>
+                  <div>
+                    <h4 class="font-bold text-brand-dark text-sm leading-tight">Universitas Brawijaya (UB)</h4>
+                    <p class="text-xs text-brand-slate/60 mt-0.5">3 Menit jalan kaki (Literally dekat gerbang utama)</p>
+                  </div>
+                </li>
+                
+                <li class="flex items-start gap-3.5">
+                  <span class="text-xl mt-0.5">🎓</span>
+                  <div>
+                    <h4 class="font-bold text-brand-dark text-sm leading-tight">Universitas Negeri Malang (UM)</h4>
+                    <p class="text-xs text-brand-slate/60 mt-0.5">7 Menit naik motor / ojek online</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3.5">
+                  <span class="text-xl mt-0.5">🛒</span>
+                  <div>
+                    <h4 class="font-bold text-brand-dark text-sm leading-tight">Supermarket & Mall Dinoyo</h4>
+                    <p class="text-xs text-brand-slate/60 mt-0.5">5 Menit perjalanan (Belanja bulanan aman)</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3.5">
+                  <span class="text-xl mt-0.5">🏥</span>
+                  <div>
+                    <h4 class="font-bold text-brand-dark text-sm leading-tight">Rumah Sakit UB / RS Islam</h4>
+                    <p class="text-xs text-brand-slate/60 mt-0.5">10 Menit berkendara (Aman kalau darurat)</p>
+                  </div>
+                </li>
+
+                <li class="flex items-start gap-3.5">
+                  <span class="text-xl mt-0.5">🚉</span>
+                  <div>
+                    <h4 class="font-bold text-brand-dark text-sm leading-tight">Stasiun Malang Kota Baru</h4>
+                    <p class="text-xs text-brand-slate/60 mt-0.5">12 Menit berkendara (Mudah buat pulang kampung)</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Footer Badge -->
+            <div class="mt-8 pt-6 border-t border-brand-sage-light flex items-center gap-3">
+              <div class="p-2 rounded-xl bg-brand-sage-light text-brand-sage">
+                <i data-lucide="navigation" class="w-5 h-5"></i>
+              </div>
+              <p class="text-xs font-semibold text-brand-dark leading-snug">
+                Driver ojek online selalu stanby 24 jam di sekitar kostan, mudah dipesan kapan saja.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [10] FAQ (ACCORDION) ==================== -->
+  <section id="faq" class="py-24 bg-brand-cream">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+        <span class="text-sm font-bold tracking-widest text-brand-terracotta uppercase mb-2 block">Masih Penasaran?</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight mb-4">
+          Yang Sering Ditanyakan (FAQ)
+        </h2>
+        <p class="text-base text-brand-slate/70">
+          Udah dirangkum nih beberapa keraguan yang sering ditanyakan. Yuk simak!
+        </p>
+      </div>
+
+      <!-- Accordion Parent -->
+      <div class="space-y-4" data-aos="fade-up" data-aos-duration="1000">
+        
+        <!-- Q1 -->
+        <div class="bg-white rounded-2xl border border-brand-sage-light shadow-sm overflow-hidden transition-all duration-300">
+          <button class="accordion-toggle w-full py-5 px-6 sm:px-8 text-left font-bold text-brand-dark text-base sm:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>Apakah boleh bawa pasangan atau tamu menginap?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-sage transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-5 text-sm sm:text-base text-brand-slate/75 leading-relaxed">
+                KostKu menjunjung tinggi nilai kenyamanan bersama. Tamu lawan jenis dilarang masuk area kamar, tapi boleh berkunjung di ruang santai lobby hingga jam 10 malam. Untuk keluarga/tamu sejenis yang mau menginap, wajib konfirmasi ke pengelola terlebih dahulu.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="bg-white rounded-2xl border border-brand-sage-light shadow-sm overflow-hidden transition-all duration-300">
+          <button class="accordion-toggle w-full py-5 px-6 sm:px-8 text-left font-bold text-brand-dark text-base sm:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>Bagaimana sistem pembayaran dan denda keterlambatan?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-sage transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-5 text-sm sm:text-base text-brand-slate/75 leading-relaxed">
+                Sistem pembayaran sewa dilakukan secara bulanan di awal tanggal kontrak masuk (misal masuk tanggal 5, bayar maksimal tanggal 5 bulan berikutnya). Toleransi keterlambatan adalah 3 hari, selebihnya akan dikenakan denda Rp50.000/hari demi kedisiplinan administrasi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="bg-white rounded-2xl border border-brand-sage-light shadow-sm overflow-hidden transition-all duration-300">
+          <button class="accordion-toggle w-full py-5 px-6 sm:px-8 text-left font-bold text-brand-dark text-base sm:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>Apakah ada minimal masa kontrak sewa?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-sage transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-5 text-sm sm:text-base text-brand-slate/75 leading-relaxed">
+                Minimal sewa di KostKu adalah 3 bulan. Kalau bayar langsung 6 bulan atau 1 tahun sekaligus, kamu bakal dapet diskon cashback sewa hingga Rp500.000 lho! Lumayan banget buat nambah jajan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="bg-white rounded-2xl border border-brand-sage-light shadow-sm overflow-hidden transition-all duration-300">
+          <button class="accordion-toggle w-full py-5 px-6 sm:px-8 text-left font-bold text-brand-dark text-base sm:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>Boleh masak sendiri di area dalam kamar kost?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-sage transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-5 text-sm sm:text-base text-brand-slate/75 leading-relaxed">
+                Untuk alasan keselamatan dan menghindari bau pengap, memasak dengan kompor gas di dalam kamar dilarang. Tapi kamu boleh pakai rice cooker kecil atau microwave. Buat masak berat, silakan pakai Dapur Bersama yang lengkap dan bersih di setiap lantai.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="bg-white rounded-2xl border border-brand-sage-light shadow-sm overflow-hidden transition-all duration-300">
+          <button class="accordion-toggle w-full py-5 px-6 sm:px-8 text-left font-bold text-brand-dark text-base sm:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>Gimana kalau ada fasilitas kamar yang rusak mendadak?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-sage transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-5 text-sm sm:text-base text-brand-slate/75 leading-relaxed">
+                Kalau ada lampu mati, AC kurang dingin, atau keran air mampet karena pemakaian normal, tinggal lapor via aplikasi WhatsApp Admin. Tim maintenance kami siap memperbaiki langsung maksimal 1x24 jam tanpa dipungut biaya tambahan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="bg-white rounded-2xl border border-brand-sage-light shadow-sm overflow-hidden transition-all duration-300">
+          <button class="accordion-toggle w-full py-5 px-6 sm:px-8 text-left font-bold text-brand-dark text-base sm:text-lg flex items-center justify-between gap-4 focus:outline-none">
+            <span>Ada fasilitas gym atau co-working space terintegrasi?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-brand-sage transition-transform duration-300 shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <div class="overflow-hidden">
+              <p class="px-6 sm:px-8 pb-5 text-sm sm:text-base text-brand-slate/75 leading-relaxed">
+                Kami menyediakan mini co-working space lengkap dengan colokan, meja panjang, dan kursi nyaman di lantai 3. Sedangkan untuk gym, kami bekerjasama dengan fitness center lokal yang berjarak cuma 2 menit jalan kaki dari kost dengan diskon khusus member KostKu!
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [11] KONTAK & CTA AKHIR ==================== -->
+  <section id="kontak" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="relative overflow-hidden bg-brand-dark text-white rounded-[2rem] p-8 sm:p-12 lg:p-16 shadow-2xl">
+        <!-- Absolute Design Elements -->
+        <div class="absolute top-0 right-0 w-80 h-80 bg-brand-sage/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-terracotta/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- CTA Copy (Left) -->
+          <div class="lg:col-span-6" data-aos="fade-right" data-aos-duration="1000">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-terracotta text-xs font-bold uppercase tracking-wider mb-4 border border-white/10">
+              ⚡ Jangan Sampai Kehabisan!
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight mb-6">
+              Kamarnya Terbatas, Tapi Daftarnya Gratis. Buruan Cek!
+            </h2>
+            <p class="text-white/80 text-base leading-relaxed mb-8">
+              Tipe kamar terpopuler sisa sedikit. Hubungi kami sekarang buat booking online atau atur jadwal survei langsung ke lokasi. Free konsultasi kok, santai aja!
+            </p>
+
+            <!-- Direct Contact List -->
+            <div class="space-y-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/10 text-brand-terracotta flex items-center justify-center">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-white/50 block">Hotline WhatsApp</span>
+                  <a href="https://wa.me/628123456789?text=Halo%20Admin%20KostKu%2C%20saya%20mau%20tanya%20ketersediaan%20kamar." target="_blank" class="font-bold text-white hover:text-brand-terracotta transition-colors">0812-3456-789 (Dummy)</a>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/10 text-brand-sage flex items-center justify-center">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-white/50 block">Surel Kontak</span>
+                  <a href="mailto:info@kostkumalang.com" class="font-bold text-white hover:text-brand-sage transition-colors">info@kostkumalang.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs text-white/50 block">Jam Operasional Survei</span>
+                  <span class="font-bold text-white">Setiap Hari (08.00 - 20.00 WIB)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form (Right) -->
+          <div class="lg:col-span-6" data-aos="fade-left" data-aos-duration="1000">
+            <div class="bg-white text-brand-dark p-6 sm:p-8 rounded-3xl shadow-xl">
+              <h3 class="font-display font-bold text-xl mb-6 text-brand-dark">Formulir Tanya & Survei</h3>
+              
+              <form id="booking-form" class="space-y-4">
+                <!-- Name Field -->
+                <div>
+                  <label for="name" class="block text-xs font-bold uppercase tracking-wider text-brand-slate/70 mb-1.5">Nama Lengkap</label>
+                  <input type="text" id="name" name="name" required placeholder="Masukkan nama kamu" class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-sage-light focus:border-brand-sage focus:ring-1 focus:ring-brand-sage outline-none text-sm transition-all text-brand-dark font-medium" />
+                  <span class="error-msg text-xs text-red-500 mt-1 hidden">Nama harus diisi.</span>
+                </div>
+                
+                <!-- Phone Field -->
+                <div>
+                  <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-brand-slate/70 mb-1.5">No. WhatsApp</label>
+                  <input type="tel" id="phone" name="phone" required placeholder="Contoh: 08123456789" class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-sage-light focus:border-brand-sage focus:ring-1 focus:ring-brand-sage outline-none text-sm transition-all text-brand-dark font-medium" />
+                  <span class="error-msg text-xs text-red-500 mt-1 hidden">Nomor WhatsApp tidak valid (minimal 10 angka).</span>
+                </div>
+
+                <!-- Room Selection Dropdown -->
+                <div>
+                  <label for="room-type" class="block text-xs font-bold uppercase tracking-wider text-brand-slate/70 mb-1.5">Tipe Kamar Diminati</label>
+                  <select id="room-type" name="room_type" class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-sage-light focus:border-brand-sage focus:ring-1 focus:ring-brand-sage outline-none text-sm transition-all text-brand-dark font-medium appearance-none">
+                    <option value="" disabled selected>Pilih tipe kamar</option>
+                    <option value="Standar">Kamar Standar (Rp700.000/bln)</option>
+                    <option value="Premium">Kamar Premium (Rp1.200.000/bln) [Terpopuler]</option>
+                    <option value="Suite">Kamar Suite (Rp2.000.000/bln)</option>
+                  </select>
+                  <span class="error-msg text-xs text-red-500 mt-1 hidden">Pilih salah satu tipe kamar.</span>
+                </div>
+
+                <!-- Message Field -->
+                <div>
+                  <label for="message" class="block text-xs font-bold uppercase tracking-wider text-brand-slate/70 mb-1.5">Pesan / Rencana Tanggal Masuk</label>
+                  <textarea id="message" name="message" rows="3" placeholder="Tulis rencana survey atau tanggal masuk kost..." class="w-full px-4 py-3 rounded-xl bg-brand-cream border border-brand-sage-light focus:border-brand-sage focus:ring-1 focus:ring-brand-sage outline-none text-sm transition-all text-brand-dark font-medium resize-none"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-4 rounded-xl bg-brand-terracotta hover:bg-brand-terracotta-dark text-white font-bold text-sm shadow-md shadow-brand-terracotta/20 transition-all duration-300 transform hover:scale-[1.01] flex items-center justify-center gap-2">
+                  Kirim Via WhatsApp / Email
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==================== [12] FOOTER ==================== -->
+  <footer class="bg-brand-dark text-white/70 py-16 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        
+        <!-- Logo & Tagline -->
+        <div class="md:col-span-2">
+          <span class="font-display font-bold text-2xl tracking-tight text-white flex items-center gap-1.5 mb-4">
+            <span class="w-3 h-3 rounded-full bg-brand-terracotta"></span>
+            KostKu <span class="text-brand-sage text-sm font-semibold mt-1">Malang</span>
+          </span>
+          <p class="text-sm leading-relaxed max-w-sm mb-6">
+            Penyedia kos premium modern bernuansa apartemen estetik di Malang. Solusi tempat tinggal nyaman, produktif, dan asyik buat kawula muda.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 hover:text-white flex items-center justify-center transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 hover:text-white flex items-center justify-center transition-colors">
+              <i data-lucide="video" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 hover:text-white flex items-center justify-center transition-colors">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-5">Navigasi Cepat</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#hero" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="#tentang" class="hover:text-white transition-colors">Tentang Kami</a></li>
+            <li><a href="#fasilitas" class="hover:text-white transition-colors">Fasilitas</a></li>
+            <li><a href="#kamar" class="hover:text-white transition-colors">Kamar & Harga</a></li>
+            <li><a href="#testimoni" class="hover:text-white transition-colors">Testimoni</a></li>
+            <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Address Info -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-5">Lokasi Kost</h4>
+          <p class="text-sm leading-relaxed mb-4">
+            📍 Jl. Ketawanggede No. 45, Kecamatan Lowokwaru, Kota Malang, Jawa Timur 65145
+          </p>
+          <p class="text-xs text-white/40">
+            Jalan kaki cuma 3 menit ke pintu gerbang samping Universitas Brawijaya (UB).
+          </p>
+        </div>
+
+      </div>
+
+      <hr class="border-white/5 my-8">
+
+      <!-- Copy & Terms -->
+      <div class="flex flex-col sm:flex-row items-center justify-between text-xs gap-4 text-white/40">
+        <p>&copy; 2026 KostKu Malang. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a href="https://wa.me/628123456789?text=Halo%20Admin%20KostKu%2C%20saya%20mau%20tanya%20ketersediaan%20kamar." 
+     target="_blank" 
+     class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 focus:outline-none hover:scale-105 animate-wa-pulse" 
+     aria-label="Contact WhatsApp">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+
+  <!-- ==================== SCRIPTS AND INTERACTIVE LOGIC ==================== -->
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Initialize AOS Animations
+    AOS.init({
+      duration: 800,
+      once: true,
+      easing: 'ease-out-cubic'
+    });
+
+    // 1. Mobile Menu Action Handler
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        setTimeout(() => {
+          mobileMenu.classList.remove('scale-95', 'opacity-0');
+          mobileMenu.classList.add('scale-100', 'opacity-100');
+        }, 10);
+        mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+      } else {
+        closeMobileMenu();
+      }
+      lucide.createIcons();
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('scale-100', 'opacity-100');
+      mobileMenu.classList.add('scale-95', 'opacity-0');
+      mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+      setTimeout(() => {
+        mobileMenu.classList.add('hidden');
+      }, 300);
+      lucide.createIcons();
+    }
+
+    // Auto-close menu when mobile links are clicked
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        closeMobileMenu();
+      });
+    });
+
+
+    // 2. Sticky Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.remove('py-5');
+        navbar.classList.add('py-3');
+      } else {
+        navbar.classList.remove('py-3');
+        navbar.classList.add('py-5');
+      }
+    });
+
+
+    // 3. Counter increment animation on stats section
+    const counters = document.querySelectorAll('.counter');
+    const statsSection = document.getElementById('stats');
+    let countersStarted = false;
+
+    function startCounters() {
+      counters.forEach(counter => {
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const decimals = parseInt(counter.getAttribute('data-decimals')) || 0;
+        const speed = 1000; // time in ms
+        const increment = target / (speed / 16); // ~60fps
+        let current = 0;
+
+        const updateValue = () => {
+          current += increment;
+          if (current >= target) {
+            counter.innerText = target.toFixed(decimals);
+          } else {
+            counter.innerText = current.toFixed(decimals);
+            requestAnimationFrame(updateValue);
+          }
+        };
+        updateValue();
+      });
+    }
+
+    // IntersectionObserver for Stats Section to trigger counters
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          startCounters();
+        }
+      });
+    }, { threshold: 0.2 });
+
+    statsObserver.observe(statsSection);
+
+
+    // 4. Booking Kamar trigger mapping down to form
+    function setKamarDropdown(roomName) {
+      const dropdown = document.getElementById('room-type');
+      dropdown.value = roomName;
+    }
+
+
+    // 5. Accordion (FAQ) interactive logic
+    const toggles = document.querySelectorAll('.accordion-toggle');
+    
+    toggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('i');
+        const isOpen = content.classList.contains('open');
+
+        // Close all other accordions first
+        document.querySelectorAll('.accordion-content').forEach(otherContent => {
+          if (otherContent !== content) {
+            otherContent.classList.remove('open');
+            otherContent.style.height = '0px';
+            const otherIcon = otherContent.previousElementSibling.querySelector('i');
+            if (otherIcon) {
+              otherIcon.classList.remove('rotate-180');
+            }
+          }
+        });
+
+        // Toggle current item
+        if (!isOpen) {
+          content.classList.add('open');
+          content.style.height = content.scrollHeight + 'px';
+          icon.classList.add('rotate-180');
+        } else {
+          content.classList.remove('open');
+          content.style.height = '0px';
+          icon.classList.remove('rotate-180');
+        }
+      });
+    });
+
+
+    // 6. Active navbar state tracking on scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const navObserverOptions = {
+      root: null,
+      threshold: 0.2, // Trigger when 20% of section is visible
+      rootMargin: "-20% 0px -60% 0px" // Adjusted margins to favor focus section
+    };
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const activeId = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            const href = link.getAttribute('href').substring(1);
+            if (href === activeId) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, navObserverOptions);
+
+    sections.forEach(section => {
+      navObserver.observe(section);
+    });
+
+
+    // 7. Form validation & Dummy Submission (mailto action)
+    const bookingForm = document.getElementById('booking-form');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      let isValid = true;
+      const nameInput = document.getElementById('name');
+      const phoneInput = document.getElementById('phone');
+      const roomTypeSelect = document.getElementById('room-type');
+      const messageInput = document.getElementById('message');
+
+      // Helper function to show/hide errors
+      const toggleError = (inputEl, isError) => {
+        const errorEl = inputEl.nextElementSibling;
+        if (isError) {
+          errorEl.classList.remove('hidden');
+          inputEl.classList.add('border-red-500', 'focus:ring-red-500');
+          inputEl.classList.remove('border-brand-sage-light', 'focus:ring-brand-sage');
+        } else {
+          errorEl.classList.add('hidden');
+          inputEl.classList.remove('border-red-500', 'focus:ring-red-500');
+          inputEl.classList.add('border-brand-sage-light', 'focus:ring-brand-sage');
+        }
+      };
+
+      // Validate Name
+      if (!nameInput.value.trim()) {
+        toggleError(nameInput, true);
+        isValid = false;
+      } else {
+        toggleError(nameInput, false);
+      }
+
+      // Validate Phone (min 10 numbers)
+      const phoneRegex = /^[0-9+]{10,15}$/;
+      if (!phoneRegex.test(phoneInput.value.trim().replace(/[\s-]/g, ''))) {
+        toggleError(phoneInput, true);
+        isValid = false;
+      } else {
+        toggleError(phoneInput, false);
+      }
+
+      // Validate Room Type Selection
+      if (!roomTypeSelect.value) {
+        toggleError(roomTypeSelect, true);
+        isValid = false;
+      } else {
+        toggleError(roomTypeSelect, false);
+      }
+
+      if (isValid) {
+        // Prepare submit messages
+        const nameVal = encodeURIComponent(nameInput.value.trim());
+        const phoneVal = encodeURIComponent(phoneInput.value.trim());
+        const roomVal = encodeURIComponent(roomTypeSelect.value);
+        const msgVal = encodeURIComponent(messageInput.value.trim() || 'Tidak ada pesan tambahan.');
+
+        const emailSubject = encodeURIComponent(`Tanya / Survei KostKu Malang - ${nameInput.value.trim()}`);
+        const emailBody = encodeURIComponent(
+          `Halo Admin KostKu Malang,\n\n` +
+          `Saya tertarik mengajukan pertanyaan / jadwal survei dengan rincian berikut:\n` +
+          `- Nama: ${nameInput.value.trim()}\n` +
+          `- No. WhatsApp: ${phoneInput.value.trim()}\n` +
+          `- Tipe Kamar: ${roomTypeSelect.value}\n` +
+          `- Catatan/Pesan: ${messageInput.value.trim() || '-'}\n\n` +
+          `Mohon informasi ketersediaan kamar. Terima kasih!`
+        );
+
+        // Open WhatsApp link in new tab
+        const waText = `Halo Admin KostKu Malang, saya *${nameInput.value.trim()}* (${phoneInput.value.trim()}) mau tanya/survei kamar tipe *${roomTypeSelect.value}*.\n\nPesan: ${messageInput.value.trim() || '-'}`;
+        const waUrl = `https://wa.me/628123456789?text=${encodeURIComponent(waText)}`;
+        
+        window.open(waUrl, '_blank');
+        
+        // Alternative fallback trigger: mailto link redirection after short delay
+        setTimeout(() => {
+          window.location.href = `mailto:info@kostkumalang.com?subject=${emailSubject}&body=${emailBody}`;
+        }, 1000);
+
+        // Reset form status
+        bookingForm.reset();
+        alert('Terima kasih! Kami sedang mengalihkan Anda ke WhatsApp/Email untuk terhubung dengan Admin kami.');
+      }
+    });
+
+  </script>
+</body>
+</html>
